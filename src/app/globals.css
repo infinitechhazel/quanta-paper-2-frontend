@@ -1,0 +1,289 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Theme tokens (inline = mapped to Tailwind utilities) ─────────────────── */
+@theme inline {
+  /* Radius scale */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Core semantic colors */
+  --color-background:          var(--background);
+  --color-foreground:          var(--foreground);
+  --color-card:                var(--card);
+  --color-card-foreground:     var(--card-foreground);
+  --color-popover:             var(--popover);
+  --color-popover-foreground:  var(--popover-foreground);
+  --color-primary:             var(--primary);
+  --color-primary-foreground:  var(--primary-foreground);
+  --color-secondary:           var(--secondary);
+  --color-secondary-foreground:var(--secondary-foreground);
+  --color-muted:               var(--muted);
+  --color-muted-foreground:    var(--muted-foreground);
+  --color-accent:              var(--accent);
+  --color-accent-foreground:   var(--accent-foreground);
+  --color-destructive:         var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border:              var(--border);
+  --color-input:               var(--input);
+  --color-ring:                var(--ring);
+
+  /* Quanta brand palette */
+  --color-kraft:               var(--kraft);
+  --color-kraft-deep:          var(--kraft-deep);
+  --color-moss:                var(--moss);
+  --color-graphite:            var(--graphite);
+
+  /* Named brand colors (from existing project — usable as bg-forest, text-mint, etc.) */
+  --color-forest:              #062c22;
+  --color-forest-foreground:   #dff5e1;
+  --color-obsidian:            #0a0a0a;
+  --color-obsidian-foreground: #fcfcfc;
+  --color-mint:                #dff5e1;
+  --color-mint-foreground:     #062c22;
+  --color-paper:               #fcfcfc;
+  --color-paper-foreground:    #1a1a1a;
+  --color-chlorophyll:         #16a34a;
+
+  /* Chart colors */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar colors */
+  --color-sidebar:                    var(--sidebar);
+  --color-sidebar-foreground:         var(--sidebar-foreground);
+  --color-sidebar-primary:            var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent:             var(--sidebar-accent);
+  --color-sidebar-accent-foreground:  var(--sidebar-accent-foreground);
+  --color-sidebar-border:             var(--sidebar-border);
+  --color-sidebar-ring:               var(--sidebar-ring);
+
+  /* Typography */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans:    "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* ─── Light mode CSS variables ─────────────────────────────────────────────── */
+:root {
+  --radius: 0.25rem;
+
+  /* Quanta Paper warm off-white base */
+  --background:       oklch(0.972 0.012 90);
+  --foreground:       oklch(0.21 0.012 80);
+  --card:             oklch(0.985 0.008 90);
+  --card-foreground:  oklch(0.21 0.012 80);
+  --popover:          oklch(0.985 0.008 90);
+  --popover-foreground: oklch(0.21 0.012 80);
+
+  /* Deep forest green primary */
+  --primary:            oklch(0.32 0.055 155);
+  --primary-foreground: oklch(0.97 0.012 90);
+
+  /* Muted industrial green secondary */
+  --secondary:            oklch(0.55 0.05 150);
+  --secondary-foreground: oklch(0.97 0.012 90);
+
+  --muted:            oklch(0.93 0.014 85);
+  --muted-foreground: oklch(0.42 0.018 80);
+  --accent:           oklch(0.88 0.025 95);
+  --accent-foreground:oklch(0.21 0.012 80);
+  --destructive:      oklch(0.55 0.18 30);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border:           oklch(0.85 0.02 85);
+  --input:            oklch(0.88 0.02 85);
+  --ring:             oklch(0.32 0.055 155);
+
+  /* Quanta custom palette */
+  --kraft:      oklch(0.88 0.04 80);
+  --kraft-deep: oklch(0.72 0.06 75);
+  --moss:       oklch(0.42 0.06 150);
+  --graphite:   oklch(0.25 0.008 80);
+
+  /* Charts */
+  --chart-1: hsl(142 72% 40%);
+  --chart-2: hsl(160 70% 12%);
+  --chart-3: hsl(138 40% 60%);
+  --chart-4: hsl(43 74% 66%);
+  --chart-5: hsl(27 87% 67%);
+
+  /* Sidebar */
+  --sidebar:                    hsl(0 0% 98%);
+  --sidebar-foreground:         hsl(240 5.3% 26.1%);
+  --sidebar-primary:            oklch(0.32 0.055 155);
+  --sidebar-primary-foreground: oklch(0.97 0.012 90);
+  --sidebar-accent:             oklch(0.88 0.025 95);
+  --sidebar-accent-foreground:  oklch(0.21 0.012 80);
+  --sidebar-border:             oklch(0.85 0.02 85);
+  --sidebar-ring:               oklch(0.32 0.055 155);
+}
+
+/* ─── Dark mode ────────────────────────────────────────────────────────────── */
+.dark {
+  --background:       hsl(0 0% 4%);
+  --foreground:       hsl(0 0% 99%);
+  --card:             hsl(0 0% 6%);
+  --card-foreground:  hsl(0 0% 99%);
+  --popover:          hsl(0 0% 6%);
+  --popover-foreground: hsl(0 0% 99%);
+
+  --primary:            hsl(142 72% 40%);
+  --primary-foreground: hsl(0 0% 99%);
+
+  --secondary:            hsl(160 70% 12%);
+  --secondary-foreground: hsl(138 60% 92%);
+
+  --muted:            hsl(0 0% 14%);
+  --muted-foreground: hsl(0 0% 64%);
+  --accent:           hsl(160 70% 12%);
+  --accent-foreground:hsl(138 60% 92%);
+  --destructive:      hsl(0 62.8% 30.6%);
+  --destructive-foreground: hsl(0 0% 98%);
+  --border:           hsl(0 0% 18%);
+  --input:            hsl(0 0% 18%);
+  --ring:             hsl(142 72% 40%);
+
+  /* Quanta custom — darkened versions */
+  --kraft:      oklch(0.35 0.04 80);
+  --kraft-deep: oklch(0.25 0.05 75);
+  --moss:       oklch(0.55 0.06 150);
+  --graphite:   oklch(0.15 0.008 80);
+
+  /* Charts */
+  --chart-1: hsl(142 72% 40%);
+  --chart-2: hsl(138 60% 92%);
+  --chart-3: hsl(160 70% 30%);
+  --chart-4: hsl(280 65% 60%);
+  --chart-5: hsl(340 75% 55%);
+
+  /* Sidebar */
+  --sidebar:                    hsl(0 0% 6%);
+  --sidebar-foreground:         hsl(0 0% 90%);
+  --sidebar-primary:            hsl(142 72% 40%);
+  --sidebar-primary-foreground: hsl(0 0% 99%);
+  --sidebar-accent:             hsl(0 0% 12%);
+  --sidebar-accent-foreground:  hsl(0 0% 90%);
+  --sidebar-border:             hsl(0 0% 18%);
+  --sidebar-ring:               hsl(142 72% 40%);
+}
+
+/* ─── Base layer ───────────────────────────────────────────────────────────── */
+@layer base {
+  * { border-color: var(--color-border); }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ─── Quanta texture utilities ─────────────────────────────────────────────── */
+@utility paper-grain {
+  background-image:
+    radial-gradient(oklch(0.55 0.04 80 / 0.05) 1px, transparent 1px),
+    radial-gradient(oklch(0.45 0.04 80 / 0.04) 1px, transparent 1px);
+  background-size: 3px 3px, 7px 7px;
+  background-position: 0 0, 1px 2px;
+}
+
+@utility kraft-grain {
+  background-color: var(--kraft);
+  background-image:
+    repeating-linear-gradient(45deg, oklch(0.6 0.05 75 / 0.06) 0 1px, transparent 1px 4px),
+    radial-gradient(oklch(0.5 0.05 75 / 0.08) 1px, transparent 1.5px);
+  background-size: auto, 4px 4px;
+}
+
+@utility forest-grain {
+  background-color: var(--primary);
+  background-image:
+    radial-gradient(oklch(0.98 0.01 90 / 0.04) 1px, transparent 1.2px),
+    repeating-linear-gradient(0deg, oklch(0 0 0 / 0.04) 0 1px, transparent 1px 3px);
+  background-size: 3px 3px, auto;
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+
+@utility hairline {
+  border-top: 1px solid var(--color-border);
+}
+
+@utility container-x {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px)  { .container-x { padding-inline: 2rem; } }
+@media (min-width: 1280px) { .container-x { padding-inline: 2.5rem; } }
+
+/* ─── Section background utilities (from existing project) ─────────────────── */
+@layer utilities {
+  .section-obsidian { background-color: #0a0a0a; color: #fcfcfc; }
+  .section-forest   { background-color: #062c22; color: #dff5e1; }
+  .section-mint     { background-color: #dff5e1; color: #062c22; }
+  .section-paper    { background-color: #fcfcfc; color: #1a1a1a; }
+}
+
+/* ─── Steam animation (from existing project) ──────────────────────────────── */
+.steam {
+  position: absolute;
+  bottom: -100px;
+  width: 200px;
+  height: 300px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  filter: blur(30px);
+  opacity: 0;
+  animation: steamRise 8s infinite ease-in-out;
+}
+.steam-1 { left: 30%; animation-delay: 0s; }
+.steam-2 { left: 50%; animation-delay: 2s; }
+.steam-3 { left: 70%; animation-delay: 4s; }
+
+@keyframes steamRise {
+  0%   { transform: translateY(0) scale(1);        opacity: 0; }
+  20%  {                                            opacity: 0.4; }
+  50%  { transform: translateY(-150px) scale(1.2); opacity: 0.25; }
+  100% { transform: translateY(-300px) scale(1.5); opacity: 0; }
+}
+
+/* ─── Autofill override (from existing project) ────────────────────────────── */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0px 1000px var(--background) inset !important;
+  -webkit-text-fill-color: var(--foreground) !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
